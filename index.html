@@ -1,0 +1,68 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AC Transit Live Bus Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AC Transit Live Bus Map</h1>
+      <div class="subtitle">Real-time vehicle positions</div>
+    </div>
+    <div id="status" class="status">Connecting…</div>
+  </header>
+
+  <section class="toolbar" aria-label="Map controls">
+    <div class="stat">
+      <span>Vehicles received</span>
+      <strong id="count">0</strong>
+    </div>
+
+    <div class="filter">
+      <div>Route</div>
+
+      <div class="map-tabs">
+        <button id="busesTab" class="map-tab active" type="button">
+          Buses
+        </button>
+        <button id="linesTab" class="map-tab" type="button">
+          Bus Lines
+        </button>
+      </div>
+
+      <div id="routeFilter"></div>
+    </div>
+
+    <label class="filter">Map style
+      <select id="mapStyle">
+        <option value="esri-street" selected>Esri Street</option>
+        <option value="carto-voyager">CARTO Voyager</option>
+        <option value="carto-positron">CARTO Positron</option>
+      </select>
+    </label>
+
+    <div class="updated">
+      Last update: <strong id="updated">—</strong>
+    </div>
+
+    <button id="refreshButton" type="button">Refresh now</button>
+  </section>
+
+  <main>
+    <div id="map" aria-label="Map showing AC Transit buses"></div>
+
+    <div id="message" class="message" role="status">
+      Waiting for vehicle data. Check the API configuration if no buses appear.
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
